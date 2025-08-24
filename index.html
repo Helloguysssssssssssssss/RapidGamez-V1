@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IXL</title>
+<link rel="icon" href="https://i.sstatic.net/kOnzy.gif" id="favicon">
+<style>
+:root{
+  --bg:#0b0b0f;
+  --card:#17181f;
+  --card-border:#2a2b36;
+  --text:#ffffff;
+  --accent:#71e6b6;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background:var(--bg); color:var(--text); min-height:100dvh; overflow-x:hidden;
+}
+/* Particle Background */
+#particles-bg{position:fixed; inset:0; z-index:-1;}
+/* Header */
+header{
+  position:sticky; top:0; z-index:10; backdrop-filter:blur(8px);
+  background: color-mix(in oklab, var(--bg) 85%, black 15%);
+  border-bottom:1px solid var(--card-border);
+}
+.wrap{
+  padding:14px 18px; display:flex; gap:14px; align-items:center; justify-content:space-between;
+  max-width:1100px; margin:0 auto;
+}
+h1{margin:0;font-size:18px;letter-spacing:.4px;font-weight:700;}
+.controls{display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
+/* Pills */
+.pill{
+  background: var(--card); border:1px solid var(--card-border);
+  color: var(--text); padding:8px 12px; border-radius:999px; cursor:pointer;
+  font-size:14px;
+}
+.pill.active{outline:2px solid var(--accent);}
+#faviconMenu{position:relative;}
+#faviconMenu button{
+  border:none;background:transparent; cursor:pointer; font-size:18px;
+}
+#faviconDropdown{
+  position:absolute; top:30px; right:0; background:var(--card);
+  border:1px solid var(--card-border); border-radius:10px; display:none; flex-direction:column;
+}
+#faviconDropdown img{width:32px;height:32px; margin:6px; cursor:pointer; border-radius:6px;}
+#faviconDropdown img:hover{outline:2px solid var(--accent);}
+/* Grid */
+#grid{
+  max-width:1100px;margin:18px auto;padding:0 18px 40px;
+  display:grid; grid-template-columns: repeat(auto-fill,minmax(190px,1fr)); gap:16px;
+}
+.card{
+  background:var(--card); border:1px solid var(--card-border);
+  border-radius:14px; padding:14px; display:grid; gap:10px;
+  transition: transform .15s ease,border-color .2s;
+}
+.card:hover{transform:translateY(-2px); border-color:var(--accent);}
+.title{font-size:14px; line-height:1.2; min-height:34px;}
+.row{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+.btn{
+  background:transparent; border:1px solid var(--card-border); color:var(--text);
+  padding:8px 10px; border-radius:10px; cursor:pointer; font-size:13px;
+}
+.btn:hover{border-color:var(--accent);}
+.star{
+  font-size:18px; line-height:1; background:transparent; border:none; cursor:pointer;
+  filter:drop-shadow(0 0 0 rgba(0,0,0,0));
+  transition:transform .12s ease;
+}
+.star:hover{transform:scale(1.1);}
+.hint{opacity:.8; font-size:12px;}
+/* Theme Modal */
+dialog{
+  width:min(920px,92vw); border:1px solid var(--card-border); padding:0; border-radius:16px;
+  background:var(--bg); color:var(--text); overflow:hidden;
+}
+dialog::backdrop{background: rgba(0,0,0,.5);}
+.modal-head{padding:14px 16px; border-bottom:1px solid var(--card-border); display:flex; justify-content:space-between; align-items:center;}
+.modal-body{display:grid; grid-template-columns:1fr 320px; gap:12px; padding:14px;}
+.theme-list{display:grid; grid-template-columns: repeat(auto-fill, minmax(180px,1fr)); gap:12px; padding-right:8px;}
+.theme-card{background:var(--card); border:1px solid var(--card-border); border-radius:12px; padding:12px; cursor:pointer; display:grid; gap:8px;}
+.theme-card.active{outline:2px solid var(--accent);}
+.swatch{height:64px; border-radius:10px; border:1px solid var(--card-border);}
+.preview{background:var(--card); border:1px solid var(--card-border); border-radius:12px; padding:10px; display:grid; gap:10px; height:100%;}
+#themePreviewCanvas{height:260px; border-radius:10px; border:1px solid var(--card-border);}
+.modal-actions{display:flex; justify-content:flex-end; gap:8px; padding:10px 14px 14px;}
+.apply{background:var(--accent); color:#000; border:none;}
+.apply:hover{filter:brightness(1.06);}
+.srch{padding:8px 12px; border-radius:10px; border:1px solid var(--card-border);
+background:var(--card); color:var(--text); outline:none; min-width:220px;}
+.empty{opacity:.75; text-align:center; grid-column:1/-1; padding:20px;}
+</style>
+</head>
+<body>
+<div id="particles-bg"></div>
+
+<header>
+<div class="wrap">
+<h1>RapidGamez V1</h1>
+<div class="controls">
+<input id="search" class="srch" placeholder="Search games…">
+<button class="pill active" id="viewAll">All</button>
+<button class="pill" id="viewFav">Favorites ⭐</button>
+<button class="pill" id="openThemes">Themes & Preview</button>
+<div id="faviconMenu">
+<button id="faviconBtn">🖼️</button>
+<div id="faviconDropdown"></div>
+</div>
+</div>
+</div>
+</header>
+
+<section id="grid"></section>
+
+<dialog id="themeModal">
+<div class="modal-head"><strong>Choose a Theme</strong><button class="btn" id="closeThemes">Close</button></div>
+<div class="modal-body">
+<div class="theme-list" id="themeList"></div>
+<div class="preview">
+<div class="hint">Live Preview</div>
+<div id="themePreviewCanvas"></div>
+<div class="modal-actions">
+<button class="btn" id="cancelTheme">Cancel</button>
+<button class="btn apply" id="applyTheme">Apply Theme</button>
+</div>
+</div>
+</div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+<script>
+/* ---------------- DATA ---------------- */
+const gameNames = ["andy's apple farm","Papers Please","A Dance of Fire and Ice","Bendy and the Ink Machine CH1&2","Sort the Court","Deltarune","Undertale","Obby pack","ChatGPT / AI","That's Not My Neighbor","Bad Parenting 1","Credits","Class of '09","Doki Doki Literature Club","Kindergarten","Kindergarten 2","Half-Life","Buckshot Roulette","R.E.P.O","re_run","Pizza Tower","Amanda the Adventurer","Bloodmoney","Do not take this cat home","Fears to Fathom","Gn-math Games","angry birds","angry birds showdown","angry birds space","basket bros.","basket random","basketball stars","funny shooter 2","1v1.lol","a small world cup","agar.io","bacon may die","backrooms","Undertale yellow","Baldi's basics","adventure capatalist","there is no game","temple run 2","the impossible quiz","the impossible quiz 2","the impossible quizmas","worlds hardest game 1","worlds hardest game 2","worlds hardest game 3","worlds hardest game 4","we become what we behold","duck life","duck life 2","duck life 3","duck life 4","duck life 5","cookie clicker","bowmasters","bitlife","CirloO","CircloO 2","crossy road","Cuphead",""," Dimensions"];
+
+const LS_KEYS={FAVS:"gh_favorites",THEME:"gh_theme",FAVICONS:"gh_favicons"};
+let favorites=new Set(JSON.parse(localStorage.getItem(LS_KEYS.FAVS)||"[]"));
+let favicons=JSON.parse(localStorage.getItem(LS_KEYS.FAVICONS)||"[]");
+
+function saveFavs(){localStorage.setItem(LS_KEYS.FAVS,JSON.stringify([...favorites]));}
+function saveFavicons(){localStorage.setItem(LS_KEYS.FAVICONS,JSON.stringify(favicons));}
+
+/* ---------------- THEMES ---------------- */
+const themes={
+default:{name:"Default Stars",css:{"--bg":"#0b0b0f","--card":"#17181f","--card-border":"#2a2b36","--text":"#ffffff","--accent":"#71e6b6"},swatch:"linear-gradient(135deg,#0b0b0f,#191a23)",particles:{particles:{number:{value:80},color:{value:"#ffffff"},shape:{type:"star"},opacity:{value:0.45},size:{value:2.5},move:{enable:true,speed:1.8}},interactivity:{events:{onhover:{enable:true,mode:"repulse"}}},retina_detect:true}},
+neon:{name:"Neon Vapor",css:{"--bg":"#0a0b13","--card":"#101322","--card-border":"#2b3050","--text":"#e5f2ff","--accent":"#7cf7d4"},swatch:"linear-gradient(135deg,#09121a,#242a5a)",particles:{particles:{number:{value:120},color:{value:["#7cf7d4","#7aa2ff","#ff7ad9"]},shape:{type:"circle"},opacity:{value:0.6},size:{value:2.2},move:{enable:true,speed:2.2}},interactivity:{events:{onhover:{enable:true,mode:"grab"}}},retina_detect:true}},
+matrix:{name:"Matrix Green",css:{"--bg":"#030b05","--card":"#06140a","--card-border":"#0e2616","--text":"#dfffe8","--accent":"#00ff6a"},swatch:"linear-gradient(135deg,#031006,#083c1e)",particles:{particles:{number:{value:140},color:{value:"#00ff6a"},shape:{type:"circle"},opacity:{value:0.7},size:{value:1.8},move:{enable:true,speed:2.8}},interactivity:{events:{onhover:{enable:true,mode:"repulse"}}},retina_detect:true}},
+dusk:{name:"Dusk Glow",css:{"--bg":"#0e0a12","--card":"#1a1221","--card-border":"#2d1f3b","--text":"#ffeefe","--accent":"#f19dd1"},swatch:"linear-gradient(135deg,#201427,#612d74)",particles:{particles:{number:{value:100},color:{value:["#f19dd1","#f6d365","#96e6a1"]},shape:{type:"triangle"},opacity:{value:0.55},size:{value:2.2},move:{enable:true,speed:2.0}},interactivity:{events:{onhover:{enable:true,mode:"grab"}}},retina_detect:true}},
+ocean:{name:"Ocean Blue",css:{"--bg":"#071118","--card":"#0e1c26","--card-border":"#163142","--text":"#e8f7ff","--accent":"#74c7ec"},swatch:"linear-gradient(135deg,#082235,#134b6b)",particles:{particles:{number:{value:110},color:{value:"#74c7ec"},shape:{type:"circle"},opacity:{value:0.55},size:{value:2.2},move:{enable:true,speed:2.1}},interactivity:{events:{onhover:{enable:true,mode:"repulse"}}},retina_detect:true}},
+sunset:{name:"Sunset Flame",css:{"--bg":"#2b0b0b","--card":"#3a1515","--card-border":"#4d1f1f","--text":"#fff0e5","--accent":"#ff6b6b"},swatch:"linear-gradient(135deg,#2b0b0b,#ff6b6b)",particles:{particles:{number:{value:90},color:{value:"#ff6b6b"},shape:{type:"circle"},opacity:{value:0.6},size:{value:2.5},move:{enable:true,speed:1.9}},interactivity:{events:{onhover:{enable:true,mode:"repulse"}}},retina_detect:true}}
+};
+
+let currentThemeKey=localStorage.getItem(LS_KEYS.THEME)||"default";
+
+function applyCssVars(themeKey){const vars=themes[themeKey].css; for(const k in vars)document.documentElement.style.setProperty(k,vars[k]);}
+function initParticles(containerId,themeKey){const el=document.getElementById(containerId); if(!el)return; el.innerHTML=""; particlesJS(containerId,themes[themeKey].particles);}
+function loadTheme(themeKey){currentThemeKey=themeKey in themes?themeKey:"default"; applyCssVars(currentThemeKey); initParticles("particles-bg",currentThemeKey); localStorage.setItem(LS_KEYS.THEME,currentThemeKey);}
+
+/* ---------------- GRID ---------------- */
+const grid=document.getElementById("grid");
+const searchInput=document.getElementById("search");
+let showFavoritesOnly=false;
+
+function makeCard(title, realIndex){
+  const card = document.createElement("div");
+  card.className = "card";
+  const name = document.createElement("div");
+  name.className = "title";
+  name.textContent = title;
+
+  const row = document.createElement("div");
+  row.className = "row";
+
+  const openBtn = document.createElement("button");
+  openBtn.className = "btn";
+  openBtn.textContent = "Open";
+  openBtn.onclick = () => window.location.href = `quiz${realIndex+1}.html`; // ✅ uses real index
+
+  const star = document.createElement("button");
+  star.className = "star";
+  const isFav = favorites.has(title);
+  star.textContent = isFav ? "⭐" : "☆";
+  star.title = isFav ? "Remove from favorites" : "Add to favorites";
+  star.onclick = (e) => {
+    e.stopPropagation();
+    if (favorites.has(title)) favorites.delete(title);
+    else favorites.add(title);
+    saveFavs();
+    star.textContent = favorites.has(title) ? "⭐" : "☆";
+    star.title = favorites.has(title) ? "Remove from favorites" : "Add to favorites";
+    if (showFavoritesOnly) renderGrid();
+  };
+
+  row.append(openBtn, star);
+  card.append(name, row);
+  return card;
+}
+
+function renderGrid(){
+  const q = (searchInput.value || "").toLowerCase();
+  grid.innerHTML = "";
+  const list = showFavoritesOnly ? gameNames.filter(n => favorites.has(n)) : gameNames;
+
+  // ✅ keep track of real index
+  const filtered = gameNames
+    .map((name, i) => ({ name, i }))
+    .filter(g => (!showFavoritesOnly || favorites.has(g.name)) && g.name.toLowerCase().includes(q));
+
+  if (!filtered.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = showFavoritesOnly ? "No favorites yet. ⭐ Star some games!" : "No games match your search.";
+    grid.append(empty);
+    return;
+  }
+
+  filtered.forEach(g => grid.appendChild(makeCard(g.name, g.i)));
+}
+
+
+/* ---------------- THEME MODAL ---------------- */
+const themeModal=document.getElementById("themeModal");
+const openThemesBtn=document.getElementById("openThemes");
+const closeThemesBtn=document.getElementById("closeThemes");
+const cancelThemeBtn=document.getElementById("cancelTheme");
+const applyThemeBtn=document.getElementById("applyTheme");
+const themeListEl=document.getElementById("themeList");
+let selectedThemeKey=currentThemeKey;
+
+function buildThemeList(){
+  themeListEl.innerHTML="";
+  Object.entries(themes).forEach(([key,t])=>{
+    const item=document.createElement("div"); item.className="theme-card"+(key===selectedThemeKey?" active":""); item.dataset.key=key;
+    const sw=document.createElement("div"); sw.className="swatch"; sw.style.background=t.swatch;
+    const name=document.createElement("div"); name.textContent=t.name; name.style.fontSize="13px";
+    item.append(sw,name);
+    item.onclick=()=>{selectedThemeKey=key; [...themeListEl.children].forEach(c=>c.classList.remove("active")); item.classList.add("active"); initPreview(selectedThemeKey);};
+    themeListEl.appendChild(item);
+  });
+}
+
+function initPreview(themeKey){
+  const prev=document.getElementById("themePreviewCanvas"); prev.innerHTML="";
+  particlesJS("themePreviewCanvas",themes[themeKey].particles);
+}
+
+openThemesBtn.onclick=()=>{selectedThemeKey=currentThemeKey; buildThemeList(); initPreview(selectedThemeKey); themeModal.showModal();};
+closeThemesBtn.onclick=()=>themeModal.close();
+cancelThemeBtn.onclick=()=>themeModal.close();
+applyThemeBtn.onclick=()=>{loadTheme(selectedThemeKey); themeModal.close();};
+
+/* ---------------- VIEW TOGGLES ---------------- */
+const viewAllBtn=document.getElementById("viewAll");
+const viewFavBtn=document.getElementById("viewFav");
+function setView(favs){showFavoritesOnly=favs; viewAllBtn.classList.toggle("active",!favs); viewFavBtn.classList.toggle("active",favs); renderGrid();}
+viewAllBtn.onclick=()=>setView(false);
+viewFavBtn.onclick=()=>setView(true);
+searchInput.addEventListener("input",renderGrid);
+
+/* ---------------- FAVICON MENU ---------------- */
+const faviconBtn=document.getElementById("faviconBtn");
+const faviconDropdown=document.getElementById("faviconDropdown");
+const faviconEl=document.getElementById("favicon");
+const faviconOptions=[
+  "https://i.sstatic.net/kOnzy.gif",
+  "https://canvas.instructure.com/favicon.ico",
+  "https://www.scholastic.com/favicon.ico",
+  "https://www.codehs.com/favicon.ico",
+  "https://ssl.gstatic.com/ui/v1/icons/mail/rfr/gmail.ico",
+  "https://translate.google.com/favicon.ico",
+  "https://docs.google.com/favicon.ico",
+  "https://study.com/favicon.ico",
+  "https://www.ixl.com/favicon.ico",
+  ""
+];
+function buildFaviconMenu(){
+  faviconDropdown.innerHTML="";
+  faviconOptions.forEach(url=>{
+    const img=document.createElement("img"); img.src=url;
+    img.onclick=()=>{faviconEl.href=url; favicons.push(url); saveFavicons();};
+    faviconDropdown.appendChild(img);
+  });
+}
+faviconBtn.onclick=()=>{faviconDropdown.style.display=faviconDropdown.style.display==="flex"?"none":"flex";}
+buildFaviconMenu();
+
+/* ---------------- ADVANCED ABOUT:BLANK CLOAKER ---------------- */
+function activateCloak(url="about:blank",title="New Page"){
+  document.title=title;
+  window.history.replaceState(null,null,url);
+  document.body.innerHTML="<h1 style='color:var(--text);text-align:center;margin-top:30vh;font-size:24px;'>"+title+"</h1>";
+}
+
+/* ---------------- INIT ---------------- */
+loadTheme(currentThemeKey);
+renderGrid();
+</script>
+</body>
+</html>
