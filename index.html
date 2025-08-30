@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IXL</title>
+<title>     </title>
 <link rel="icon" href="https://i.sstatic.net/kOnzy.gif" id="favicon">
 <style>
 :root{
@@ -134,8 +134,8 @@ background:var(--card); color:var(--text); outline:none; min-width:220px;}
 
 <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
 <script>
-/* ---------------- DATA ---------------- */
-const gameNames = ["andy's apple farm","Papers Please","A Dance of Fire and Ice","Bendy and the Ink Machine CH1&2","Sort the Court","Deltarune","Undertale","Obby pack","ChatGPT / AI","That's Not My Neighbor","Bad Parenting 1","Credits","Class of '09","Doki Doki Literature Club","Kindergarten","Kindergarten 2","Half-Life","Buckshot Roulette","R.E.P.O","re_run","Pizza Tower","Amanda the Adventurer","Bloodmoney","Do not take this cat home","Fears to Fathom","Gn-math Games","angry birds","angry birds showdown","angry birds space","basket bros.","basket random","basketball stars","funny shooter 2","1v1.lol","a small world cup","agar.io","bacon may die","backrooms","Undertale yellow","Baldi's basics","adventure capatalist","there is no game","temple run 2","the impossible quiz","the impossible quiz 2","the impossible quizmas","worlds hardest game 1","worlds hardest game 2","worlds hardest game 3","worlds hardest game 4","we become what we behold","duck life","duck life 2","duck life 3","duck life 4","duck life 5","cookie clicker","bowmasters","bitlife","CirloO","CircloO 2","crossy road","Cuphead",""," Dimensions"];
+
+const gameNames = ["andy's apple farm","Papers Please","A Dance of Fire and Ice","Bendy and the Ink Machine CH1&2","Sort the Court","Deltarune","Undertale","Obby pack","ChatGPT / AI","That's Not My Neighbor","Bad Parenting 1","Credits","Class of '09","Doki Doki Literature Club","Kindergarten","Kindergarten 2","Half-Life","Buckshot Roulette","R.E.P.O","re_run","Pizza Tower","Amanda the Adventurer","Bloodmoney","Do not take this cat home","Fears to Fathom","Gn-math Games","angry birds","angry birds showdown","angry birds space","basket bros.","basket random","basketball stars","funny shooter 2","1v1.lol","a small world cup","agar.io","bacon may die","backrooms","Undertale yellow","Baldi's basics","adventure capatalist","there is no game","temple run 2","the impossible quiz","the impossible quiz 2","the impossible quizmas","worlds hardest game 1","worlds hardest game 2","worlds hardest game 3","worlds hardest game 4","we become what we behold","duck life","duck life 2","duck life 3","duck life 4","duck life 5","cookie clicker","bowmasters","bitlife","CirloO","CircloO 2","crossy road","Cuphead","the wan in the window"," The Deadseat","OvO","OvO 2","OvO 3","boxing random","cut the rope","achivement unlocked 1","achivement unlocked 2","achivement unlocked 3","crazy cattle 3D","dig to china","dunk shot","fancy pants adventure 1","fancy pants adventure 2","fancy pants adventure 3","fancy pants adventure 4 part 1","fancy pants adventure 4 part 2","factory balls","factory balls 2","factory balls 3","factory balls 4","fireboy and watergirl 1","fireboy and watergirl 2","fireboy and watergirl 3","friday night funkin","fruit ninja","burrito bison","cat mario","capybara clicker","bloxorz","boxing random","bloons TD 1","bloons TD 2","bloons TD 3","Bloons TD 4","Bloons TD 5","Binding of isaac - Wrath of the lamb","blackjack","bad piggies","happy wheels","DMCA INFO","FNAF 1","FNAF 2","FNAF 3","FNAF 4","FNAF: Sister Location","FNAF: Pizzeria Simulator","FNAF: UCL","FNAF World","gladihoppers","gun spin","learn to fly 1","learn to fly 2","learn to fly 3","learn to fly idle","magic tiles 3","Eaglercraft 1.8","monkey mart","Motherload","pap louie night hunt 2","papa louie when burgers attack","papa louie when pizzas attack","papa louie when sundaes attack","papa's bakeria","papa's burgeria","papa's cheeseria","papa's cupcakeria","papa's donuteria","papa's freezeria","papa's hotdoggeria","papa's pancakeria","papa's pastaria","papa's pizzeria","papa's scooperia","papa's sushiria","papa's taco mia","papa's wingweia","paper.io",""];
 
 const LS_KEYS={FAVS:"gh_favorites",THEME:"gh_theme",FAVICONS:"gh_favicons"};
 let favorites=new Set(JSON.parse(localStorage.getItem(LS_KEYS.FAVS)||"[]"));
@@ -144,7 +144,7 @@ let favicons=JSON.parse(localStorage.getItem(LS_KEYS.FAVICONS)||"[]");
 function saveFavs(){localStorage.setItem(LS_KEYS.FAVS,JSON.stringify([...favorites]));}
 function saveFavicons(){localStorage.setItem(LS_KEYS.FAVICONS,JSON.stringify(favicons));}
 
-/* ---------------- THEMES ---------------- */
+
 const themes={
 default:{name:"Default Stars",css:{"--bg":"#0b0b0f","--card":"#17181f","--card-border":"#2a2b36","--text":"#ffffff","--accent":"#71e6b6"},swatch:"linear-gradient(135deg,#0b0b0f,#191a23)",particles:{particles:{number:{value:80},color:{value:"#ffffff"},shape:{type:"star"},opacity:{value:0.45},size:{value:2.5},move:{enable:true,speed:1.8}},interactivity:{events:{onhover:{enable:true,mode:"repulse"}}},retina_detect:true}},
 neon:{name:"Neon Vapor",css:{"--bg":"#0a0b13","--card":"#101322","--card-border":"#2b3050","--text":"#e5f2ff","--accent":"#7cf7d4"},swatch:"linear-gradient(135deg,#09121a,#242a5a)",particles:{particles:{number:{value:120},color:{value:["#7cf7d4","#7aa2ff","#ff7ad9"]},shape:{type:"circle"},opacity:{value:0.6},size:{value:2.2},move:{enable:true,speed:2.2}},interactivity:{events:{onhover:{enable:true,mode:"grab"}}},retina_detect:true}},
@@ -160,7 +160,7 @@ function applyCssVars(themeKey){const vars=themes[themeKey].css; for(const k in 
 function initParticles(containerId,themeKey){const el=document.getElementById(containerId); if(!el)return; el.innerHTML=""; particlesJS(containerId,themes[themeKey].particles);}
 function loadTheme(themeKey){currentThemeKey=themeKey in themes?themeKey:"default"; applyCssVars(currentThemeKey); initParticles("particles-bg",currentThemeKey); localStorage.setItem(LS_KEYS.THEME,currentThemeKey);}
 
-/* ---------------- GRID ---------------- */
+
 const grid=document.getElementById("grid");
 const searchInput=document.getElementById("search");
 let showFavoritesOnly=false;
@@ -178,8 +178,7 @@ function makeCard(title, realIndex){
   const openBtn = document.createElement("button");
   openBtn.className = "btn";
   openBtn.textContent = "Open";
-  openBtn.onclick = () => window.location.href = `quiz${realIndex+1}.html`; // ✅ uses real index
-
+  openBtn.onclick = () => window.location.href = `quiz${realIndex+1}.html`; 
   const star = document.createElement("button");
   star.className = "star";
   const isFav = favorites.has(title);
@@ -205,8 +204,7 @@ function renderGrid(){
   grid.innerHTML = "";
   const list = showFavoritesOnly ? gameNames.filter(n => favorites.has(n)) : gameNames;
 
-  // ✅ keep track of real index
-  const filtered = gameNames
+    const filtered = gameNames
     .map((name, i) => ({ name, i }))
     .filter(g => (!showFavoritesOnly || favorites.has(g.name)) && g.name.toLowerCase().includes(q));
 
@@ -222,7 +220,7 @@ function renderGrid(){
 }
 
 
-/* ---------------- THEME MODAL ---------------- */
+
 const themeModal=document.getElementById("themeModal");
 const openThemesBtn=document.getElementById("openThemes");
 const closeThemesBtn=document.getElementById("closeThemes");
@@ -253,7 +251,6 @@ closeThemesBtn.onclick=()=>themeModal.close();
 cancelThemeBtn.onclick=()=>themeModal.close();
 applyThemeBtn.onclick=()=>{loadTheme(selectedThemeKey); themeModal.close();};
 
-/* ---------------- VIEW TOGGLES ---------------- */
 const viewAllBtn=document.getElementById("viewAll");
 const viewFavBtn=document.getElementById("viewFav");
 function setView(favs){showFavoritesOnly=favs; viewAllBtn.classList.toggle("active",!favs); viewFavBtn.classList.toggle("active",favs); renderGrid();}
@@ -261,7 +258,6 @@ viewAllBtn.onclick=()=>setView(false);
 viewFavBtn.onclick=()=>setView(true);
 searchInput.addEventListener("input",renderGrid);
 
-/* ---------------- FAVICON MENU ---------------- */
 const faviconBtn=document.getElementById("faviconBtn");
 const faviconDropdown=document.getElementById("faviconDropdown");
 const faviconEl=document.getElementById("favicon");
@@ -288,14 +284,12 @@ function buildFaviconMenu(){
 faviconBtn.onclick=()=>{faviconDropdown.style.display=faviconDropdown.style.display==="flex"?"none":"flex";}
 buildFaviconMenu();
 
-/* ---------------- ADVANCED ABOUT:BLANK CLOAKER ---------------- */
 function activateCloak(url="about:blank",title="New Page"){
   document.title=title;
   window.history.replaceState(null,null,url);
   document.body.innerHTML="<h1 style='color:var(--text);text-align:center;margin-top:30vh;font-size:24px;'>"+title+"</h1>";
 }
 
-/* ---------------- INIT ---------------- */
 loadTheme(currentThemeKey);
 renderGrid();
 </script>
